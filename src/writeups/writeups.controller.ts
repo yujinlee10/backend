@@ -22,7 +22,7 @@ export class WriteupsController {
         return this.writeupsService.findAll(category, keyword);
     }
 
-    @Get(':id') 
+    @Post(':id')
     findOne(@Param('id', ParseIntPipe) id: number) {
         return this.writeupsService.findOne(id);
     }
@@ -48,6 +48,6 @@ export class WriteupsController {
         @Param('id', ParseIntPipe) id: number, 
         @Body() likeWriteupDto: LikeWriteupDto, 
     ) {
-        return this.writeupsService.like(id, likeWriteupDto.author);
+        return this.writeupsService.like(id, likeWriteupDto);
     }
 }

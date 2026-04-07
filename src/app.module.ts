@@ -9,6 +9,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
 import { UsersModule } from './users/users.module';
 import { WriteupsModule } from './writeups/writeups.module'; 
 import { LoggerMiddleware } from './common/middleware/logger.middleware';
+import { BountiesModule } from './bounties/bounties.module';
 
 @Module({
   imports: [
@@ -18,7 +19,8 @@ import { LoggerMiddleware } from './common/middleware/logger.middleware';
     FilesModule, 
     DashboardModule, 
     UsersModule, 
-    WriteupsModule 
+    WriteupsModule,
+    BountiesModule 
   ],
   controllers: [AppController],
   providers: [AppService],

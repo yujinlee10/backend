@@ -10,7 +10,7 @@ async function bootstrap() {
     whitelist: true,
     transform: true,
   }));
-  app.useGlobalInterceptors(new ResponseInterceptor());
+  //app.useGlobalInterceptors(new ResponseInterceptor());
   app.useGlobalFilters(new HttpExceptionFilter());
   await app.listen(process.env.PORT ?? 3000);
 }

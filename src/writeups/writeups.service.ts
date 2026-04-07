@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/commo
 import { Writeup, WriteupCategory } from './entities/writeup.entity';
 import { CreateWriteupDto } from './dto/create-writeup.dto';
 import { UpdateWriteupDto } from './dto/update-writeup.dto';
+import { LikeWriteupDto } from './dto/like-writeup.dto';
 
 @Injectable()
 export class WriteupsService {
@@ -79,12 +80,15 @@ remove(id: number, author: string): void {
     this.writeups.splice(writeupIndex, 1);
 }
 
-like(id: number, author: string): Writeup {
+
+like(id: number, likeWriteupDto: LikeWriteupDto): Writeup {
     const writeup = this.writeups.find(w => w.id === id);
     if (!writeup) {
         throw new NotFoundException(`해당 id(${id})의 라이트업이 존재하지 않습니다.`); 
     }
-    writeup.likes += 1;
+    
+    writeup.likes += 1; 
+    writeup.updatedAt = new Date(); 
     return writeup; 
 }
 }
