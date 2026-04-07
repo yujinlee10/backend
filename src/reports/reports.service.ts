@@ -1,13 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { CreateReportsDto } from './dto/create-reports.dto';
+import { CreateReportsDto } from './dto/create-report.dto';
 import { Report, ReportSeverity, ReportStatus } from './entities/report.entity';
-import { UpdateReportsDto } from './dto/update-reports.dto';
+import { UpdateReportsDto } from './dto/update-report.dto';
+import { UpdateStatusDto } from './dto/update-status.dto';
+import { UpdateSeverityDto } from './dto/update-severity.dto';
 
 @Injectable()
 export class ReportsService {
-    findByUserId(userId: number) {
-        throw new Error('Method not implemented.');
-    }
     private readonly reports: Report[] = [];
     private nextId: number = 1;
 
@@ -22,11 +21,21 @@ export class ReportsService {
             ReportStatus.OPEN,
             ReportSeverity.LOW,
             createReportsDto.userId,
+            [],
+            [],
             new Date(),
             new Date()
         );
         this.reports.push(report);
         return report;
+    }
+
+    findAll(): Report[] {
+        return [...this.reports];
+    }
+
+    findByUserId(userId: number): Report[] {
+        return this.reports.filter(report => report.userId === userId);
     }
 
     findOne(id: number) {
@@ -46,6 +55,26 @@ export class ReportsService {
         report.title = updateReportsDto.title ?? report.title;
         report.content = updateReportsDto.content ?? report.content;
         report.category = updateReportsDto.category ?? report.category;
+        report.updatedAt = new Date();
+        return report;
+    }
+
+    updateStatus(id: number, updateStatusDto: UpdateStatusDto): Report {
+        const report = this.findOne(id);
+        if (!report) {
+            throw new Error('Report not found');
+        }
+        report.status = updateStatusDto.status;
+        report.updatedAt = new Date();
+        return report;
+    }
+
+    updateSeverity(id: number, updateSeverityDto: UpdateSeverityDto): Report {
+        const report = this.findOne(id);
+        if (!report) {
+            throw new Error('Report not found');
+        }
+        report.severity = updateSeverityDto.severity;
         report.updatedAt = new Date();
         return report;
     }

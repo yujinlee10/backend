@@ -7,7 +7,7 @@ import { CommentsModule } from './comments/comments.module';
 import { FilesModule } from './files/files.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { UsersModule } from './users/users.module';
-import { WriteupsModule } from './writeups/writeups.module'; // 추가된 부분
+import { WriteupsModule } from './writeups/writeups.module'; 
 import { LoggerMiddleware } from './common/middleware/logger.middleware';
 
 @Module({
@@ -18,15 +18,13 @@ import { LoggerMiddleware } from './common/middleware/logger.middleware';
     FilesModule, 
     DashboardModule, 
     UsersModule, 
-    WriteupsModule // 추가된 부분
+    WriteupsModule 
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer
-      .apply(LoggerMiddleware)
-      .forRoutes('*');
+    consumer.apply(LoggerMiddleware).forRoutes('*');
   }
 }

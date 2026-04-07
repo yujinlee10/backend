@@ -1,6 +1,5 @@
-import { IsEnum, IsNotEmpty, IsNumber, IsString } from "class-validator";
-import { ReportCategory } from "../entities/report.entity";
-
+import { IsEnum, IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import { ReportCategory } from '../entities/report.entity';
 
 export class CreateReportsDto {
     @IsString()
@@ -16,5 +15,4 @@ export class CreateReportsDto {
 
     @IsNumber()
     userId: number;
-    
 }

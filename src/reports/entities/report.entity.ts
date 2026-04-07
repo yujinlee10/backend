@@ -1,7 +1,8 @@
+
 export enum ReportCategory {
     XSS = 'XSS',
     CSRF = 'CSRF',
-    SQL_INJECTION = 'SQL_INJECTION',
+    SQLI = 'SQL_INJECTION',
     OTHER = 'OTHER'
 }
 
@@ -20,7 +21,7 @@ export enum ReportSeverity {
 }
 
 export class Report {
-    constructor(
+    constructor (
         public id: number,
         public title: string,
         public content: string,
@@ -28,6 +29,8 @@ export class Report {
         public status: ReportStatus,
         public severity: ReportSeverity,
         public userId: number,
+        public comments: any[],
+        public files: any[],
         public createdAt: Date,
         public updatedAt: Date
     ) {}

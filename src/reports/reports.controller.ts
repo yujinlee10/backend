@@ -1,8 +1,9 @@
-import { Body, Controller, Param, ParseIntPipe, Query } from '@nestjs/common';
+import { Body, Controller, Param, ParseIntPipe, Query, Post, Get, Patch, Delete } from '@nestjs/common';
 import { ReportsService } from './reports.service';
-import {Post, Get, Patch, Delete} from '@nestjs/common';
-import { CreateReportsDto } from './dto/create-reports.dto';
-import { UpdateReportsDto } from './dto/update-reports.dto';
+import { CreateReportsDto } from './dto/create-report.dto';
+import { UpdateReportsDto } from './dto/update-report.dto';
+import { UpdateStatusDto } from './dto/update-status.dto';
+import { UpdateSeverityDto } from './dto/update-severity.dto';
 
 @Controller('reports')
 export class ReportsController {
@@ -16,7 +17,9 @@ export class ReportsController {
     }
 
     @Get()
-    findAll() {}
+    findAll() {
+        return this.reportsService.findAll(); // 비어있던 알맹이 채움
+    }
 
     @Get('my')
     findMyReports(@Query('userId', ParseIntPipe) userId: number) {
@@ -34,13 +37,17 @@ export class ReportsController {
     }
 
     @Patch(':id/status')
-    updateStatus() {}
+    updateStatus(@Param('id', ParseIntPipe) id: number, @Body() updateStatusDto: UpdateStatusDto) {
+        return this.reportsService.updateStatus(id, updateStatusDto); // 비어있던 알맹이 채움
+    }
 
     @Patch(':id/severity')
-    updateSeverity() {}
+    updateSeverity(@Param('id', ParseIntPipe) id: number, @Body() updateSeverityDto: UpdateSeverityDto) {
+        return this.reportsService.updateSeverity(id, updateSeverityDto); // 비어있던 알맹이 채움
+    }
 
     @Delete(':id')
-    remove(@Param('id') id: number) {
+    remove(@Param('id', ParseIntPipe) id: number) {
         return this.reportsService.remove(id);
     }
 }
