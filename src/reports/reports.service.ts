@@ -12,7 +12,7 @@ export class ReportsService {
 
     constructor() {}
 
-    create(createReportsDto: CreateReportsDto) {
+    async create(createReportsDto: CreateReportsDto) {
         const report = new Report(
             this.nextId++,
             createReportsDto.title,
