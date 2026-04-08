@@ -33,9 +33,8 @@ export class BountiesService {
     }
 
     updateStatus(id: number, updateBountyStatusDto: UpdateBountyStatusDto): Bounty {
-        const bounty = this.findOne(id); // 존재하지 않으면 여기서 NotFoundException 발생
+        const bounty = this.findOne(id);
 
-        // 비즈니스 로직 방어 코드: PAID 상태로 변경 시 reason 필수 확인
         if (updateBountyStatusDto.status === BountyStatus.PAID) {
             if (!updateBountyStatusDto.reason) {
                 throw new BadRequestException('PAID(지급 완료) 상태로 변경 시 지급 사유(reason)를 반드시 입력해야 합니다.');
@@ -44,7 +43,6 @@ export class BountiesService {
 
         bounty.status = updateBountyStatusDto.status;
         
-        // 새로운 사유가 입력되었다면 기존 사유를 덮어씌움
         if (updateBountyStatusDto.reason) {
             bounty.reason = updateBountyStatusDto.reason;
         }
